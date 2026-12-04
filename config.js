@@ -14,7 +14,7 @@
 // - If asin and link are both empty, the book's button disappears.
 // =====================================================================
 const CONFIG = {
-  amazonTag: "koreanbookshelf-20",
+  amazonTag: "koreanbookshe-20",
   amazonDomain: "https://www.amazon.com",
   contact: "contact@koreanbookshelf.com",
   texts: {
