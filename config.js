@@ -84,3 +84,32 @@ const CONFIG = {
     "my-trip-to-korea": { asin: "B0BQ99L57F", link: "", image: "" },  // My Trip to Korea: My Diary in the Land of the Morning Calm
   }
 };
+
+// =====================================================================
+// PER-PAGE TRACKING: one Amazon Associates tracking ID per page, so the
+// Amazon reports show which pages earn clicks and orders.
+// A page missing from this list (the home page, for example) keeps amazonTag.
+// =====================================================================
+CONFIG.tagsByPage = {
+  "/find-your-korean-book/": "kbs-finder-20",
+  "/learn-hangul-books/": "kbs-hangul-books-20",
+  "/korean-books-for-beginners/": "kbs-beginners-20",
+  "/korean-workbooks/": "kbs-workbooks-20",
+  "/korean-grammar-books/": "kbs-grammar-20",
+  "/korean-vocabulary-books/": "kbs-vocab-books-20",
+  "/korean-reading-books/": "kbs-reading-20",
+  "/topik-books/": "kbs-topik-20",
+  "/korean-phrasebooks/": "kbs-phrasebooks-20",
+  "/books-by-mirinae-france/": "kbs-mirinae-20",
+  "/how-to-learn-hangul/": "kbs-how-hangul-20",
+  "/teach-yourself-korean/": "kbs-self-study-20",
+  "/how-to-learn-korean-vocabulary/": "kbs-how-vocab-20"
+};
+(function () {
+  try {
+    var p = location.pathname.replace(/index\.html$/, "");
+    if (p.slice(-1) !== "/") p += "/";
+    var t = CONFIG.tagsByPage[p];
+    if (t) CONFIG.amazonTag = t;
+  } catch (e) {}
+})();
